@@ -9,8 +9,8 @@ Clients are private addresses, servers are documentation addresses. The tests de
 start with the magic bytes Zeek's file signatures look for (KLD2, KLZF) and are
 otherwise zero bytes: no vendor data is included.
 
-  1. 10.1.0.8  -> 192.0.2.10  GET /updaters/updater.xml.dif, body KLD2...  -> Mime + UserAgent
-  2. 10.1.0.8  -> 192.0.2.10  GET /updaters/updater.xml.klz, body KLZF...  -> Mime + UserAgent
+  1. 10.1.0.8  -> 192.0.2.10  GET /updaters/updater.xml.dif, body KLD2...  -> Mime
+  2. 10.1.0.8  -> 192.0.2.10  GET /updaters/updater.xml.klz, body KLZF...  -> Mime
   3. 10.1.0.9  -> 192.0.2.10  GET /updaters/updater.xml.test (URL not on the list,
                               known server)                               -> URL
   4. 10.1.0.10 -> 192.0.2.80  GET /updaters/updater.xml.dif (URL on the list,

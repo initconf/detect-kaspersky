@@ -3,6 +3,21 @@
 Versions are git tags. Each section is the message of that release's commit in
 the public repository.
 
+## v5.0.0
+
+One notice per detection, and no dead code. Two notice types are removed,
+which is why this is a major version: remove them from any notice policy
+that names them.
+
+- `Kaspersky::UserAgent` is gone. It was raised together with
+  `Kaspersky::Mime` on the same condition and never looked at the User-Agent
+  header, so every detection was reported twice.
+- `Kaspersky::ConfigFileReadFail` is gone, with the unfinished
+  Config-framework variant it belonged to (`scripts/config.zeek`,
+  `scripts/config/`), which was never loaded.
+- Old notes under `tests/kaspersky-dns/` are removed.
+- `Mime`, `URL` and `IP` are unchanged.
+
 ## v4.0.0
 
 Tests and packaging; the detection is unchanged.

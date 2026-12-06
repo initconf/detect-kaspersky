@@ -4,17 +4,14 @@
 
 module Kaspersky;
 
-#@load ./kaspersky_urls.zeek 
-
-#redef Config::config_files += { "config/KASPERSKY.ips" };
-
 export {
         redef enum Notice::Type += {
-                Mime,     # A kaspersky seen on network 
-		URL, 
-		IP, 
-		ConfigFileReadFail, 
-		UserAgent, 
+                ## An HTTP response body identified as a Kaspersky update file.
+                Mime,
+                ## A request to a known update server for a URL not on the list.
+                URL,
+                ## A request for a known update URL to a server not on the list.
+                IP,
         };
 
         global watched_resp_mime_types = /application\/x-kaspavupdate|application\/x-kaspavdb/ &redef ; 
@@ -24,16 +21,6 @@ export {
 
 
 
-}
-
-
-event reporter_warning(t: time , msg: string , location: string )
-{
-
-        if (/Input::READER_CONFIG: Init: cannot open config\/KASPERSKY.ips/ in msg)
-        {
-                NOTICE([$note=ConfigFileReadFail, $msg=fmt("%s", msg)]);
-        }
 }
 
 
@@ -51,10 +38,6 @@ hook Notice::policy(n: Notice::Info)
         {
             add n$actions[Notice::ACTION_EMAIL];
         }
-  if ( n$note == Kaspersky::UserAgent)
-        {
-            add n$actions[Notice::ACTION_EMAIL];
-        }
 }
 
 
@@ -68,7 +51,6 @@ event HTTP::log_http (rec: HTTP::Info)
 		if (watched_resp_mime_types in rec$resp_mime_types[mtypes]) 
 		{ 
                 	NOTICE([$note=Mime, $id=rec$id, $msg=fmt("Kaspersky %s seen from host %s", rec$resp_mime_types[mtypes], rec$id$orig_h), $identifier=cat(rec$id$orig_h,rec$resp_mime_types[mtypes]),$suppress_for=1 hrs]);
-                	NOTICE([$note=UserAgent, $id=rec$id, $msg=fmt("Kaspersky %s seen from host %s", rec$resp_mime_types[mtypes], rec$id$orig_h), $identifier=cat(rec$id$orig_h,rec$resp_mime_types[mtypes]),$suppress_for=1 hrs]);
 		} 
 	} 
 } 

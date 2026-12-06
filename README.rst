@@ -9,11 +9,9 @@ products can be found.
 Notices
 -------
 
-``Kaspersky::Mime`` and ``Kaspersky::UserAgent``
+``Kaspersky::Mime``
     An HTTP response whose body Zeek identifies as a Kaspersky update file
-    (``application/x-kaspavupdate`` or ``application/x-kaspavdb``). The two
-    notices are raised together, on the same condition; despite its name,
-    ``UserAgent`` does not look at the User-Agent header.
+    (``application/x-kaspavupdate`` or ``application/x-kaspavdb``).
 
 ``Kaspersky::URL``
     A request to a known update server (``Kaspersky::kaspersky_ips``) for a URL
@@ -24,8 +22,8 @@ Notices
     A request for a known update URL to a server that is not in
     ``Kaspersky::kaspersky_ips``: a new server.
 
-``Mime`` and ``UserAgent`` are suppressed for an hour per client and file
-type, ``URL`` and ``IP`` for an hour per client. All four get
+``Mime`` is suppressed for an hour per client and file type, ``URL`` and
+``IP`` for an hour per client. All three get
 ``Notice::ACTION_EMAIL``; mail is only sent if ``Notice::mail_dest`` is set.
 
 Example (from the test trace)::
@@ -60,7 +58,7 @@ Configuration
     ``scripts/``: the detection script alone has no value for it.
 
 ``Kaspersky::watched_resp_mime_types``
-    Pattern of the file types that raise ``Mime`` and ``UserAgent``.
+    Pattern of the file types that raise ``Mime``.
 
 Limits
 ------
@@ -69,12 +67,7 @@ Limits
 - The server addresses and the URL list were collected in 2018 and 2019 and
   have not been refreshed. Expect ``Kaspersky::IP`` for current update
   servers, and ``Kaspersky::URL`` for any other request to a listed address.
-  The file-type notices do not depend on either list.
-- ``scripts/config.zeek`` and ``scripts/config/`` are an unfinished
-  Config-framework variant of the lists. It is not loaded and does not work
-  as shipped; the ``Kaspersky::ConfigFileReadFail`` notice belongs to it.
-- ``tests/kaspersky-dns/`` holds old notes (server names and addresses), not
-  tests. The script among them is not meant to run.
+  The file-type notice does not depend on either list.
 
 Tests
 -----

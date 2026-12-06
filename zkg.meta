@@ -1,6 +1,13 @@
 [package]
-description=kaspersky 
+summary = Detects Kaspersky anti-virus products on a network from their HTTP update downloads.
+description =
+    Raises notices for Kaspersky update files seen in HTTP responses (by file
+    type), for requests to known update servers for unknown URLs, and for
+    requests for known update URLs to unknown servers. Plain HTTP only; the
+    server and URL lists date from 2018 and 2019.
+credits = Aashish Sharma
 script_dir = scripts
-version = 0.1 
-tags = kaspersky antivirus 
-test_command = ( cd tests && btest -d )
+tags = kaspersky, antivirus, http, inventory, notice
+depends =
+    zeek >=8.1.0
+test_command = cd tests && btest -d

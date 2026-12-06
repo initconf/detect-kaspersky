@@ -1,3 +1,7 @@
+@load base/protocols/http
+@load base/frameworks/notice
+@load base/frameworks/files
+
 module Kaspersky;
 
 #@load ./kaspersky_urls.zeek 

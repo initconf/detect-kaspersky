@@ -1,2 +1,2 @@
-.tmp
-.btest.failed
+tests/.tmp/
+tests/.btest.failed.dat
